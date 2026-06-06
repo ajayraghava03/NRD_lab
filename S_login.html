@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <title>
+            Login Page
+        </title>
+
+        <style>
+           
+            html, body {
+                text-align: center;
+                background-color: blanchedalmond;
+            }
+            header {
+                color: red;
+            }
+            div {
+                text-align: left;
+                color: black;
+            }
+            h4:hover {
+                color: rgb(98, 38, 219);
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <div id="home">
+               <a href="http://127.0.0.1:5500/shopSite2.html"> <h4>Home</h4></a>
+            </div>
+            <h1><u>Log in</u></h1>
+        </header>
+        <hr>
+        <br><br>
+        <main>
+            <b>
+                <form   onsubmit="return val()" >
+                    <label>Username: </label>
+                    <input id="username" name="username" type="text" placeholder="Username">
+                    <br><br>
+                    <label>Password: </label>
+                    <input id="password" name="password" type="password" placeholder="Password">
+                    <br><br>
+                    <a href="http://127.0.0.1:5500/forgotPassword.html"><span>Forgot password?</span></a>
+                    <br><br>
+                    <button type="submit">Log in</button>
+                </form>
+            </b>
+        </main>
+
+        <script>
+            function val() {
+                var username = document.getElementById("username").value;
+                var password = document.getElementById("password").value;
+                
+                if (username === "" || password === "") {
+                    alert("Both username and password are required.");
+                    return false;  // Prevent form submission
+                }
+                return true; // Allow form submission
+            }
+        </script>
+    </body>
+</html>

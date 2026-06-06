@@ -1,0 +1,102 @@
+<html>
+    <head>
+        <title>Registration</title>
+
+        <style>
+            body {
+                text-align: center;
+                background-color: blanchedalmond;
+                margin: 10px;
+                padding: 10px;
+            }
+            h1 {
+                
+                background-color: aqua;
+                padding: 10px;
+                
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <div id="home">
+                <a href="http://127.0.0.1:5500/shopSite2.html"><h4>Home</h4></a>
+            </div>
+            <h1>Registration Form</h1>
+        </header>
+        <hr>
+
+        <main>
+            <form id="registrationForm" onsubmit="return validateForm()">
+                <label>First Name : </label>
+                <input type="text" id="firstName">
+                <br><br>
+
+                <label>Last Name : </label>
+                <input type="text" id="lastName">
+                <br><br>
+
+                <label>Phone No. : </label>
+                <input type="tel" id="phone">
+                <br><br>
+
+                <label>Gender : </label>
+                <input type="radio" value="Male" name="Gender" id="male"> Male
+                <input type="radio" value="Female" name="Gender" id="female"> Female
+                <br><br>
+
+                <label>Email : </label>
+                <input type="email" id="email">
+                <br><br>
+
+                <label>Username : </label>
+                <input type="text" id="username" placeholder="xxxx@gmail.com">
+                <br><br>
+
+                <label>Password : </label>
+                <input type="password" id="password">
+                <br><br>
+
+                <label>Address : </label>
+                <textarea name="address"  id="address" ></textarea>
+                <br><br>
+
+                <button type="submit">Register</button>
+            </form>
+        </main>
+
+        <script>
+            function validateForm() {
+                var firstName = document.getElementById("firstName").value;
+                var lastName = document.getElementById("lastName").value;
+                var phone = document.getElementById("phone").value;
+                var email = document.getElementById("email").value;
+                var username = document.getElementById("username").value;
+                var password = document.getElementById("password").value;
+                var address = document.getElementById("address").value;
+                var gender = document.querySelector('input[name="Gender"]:checked');
+
+                // Check if any field is empty
+                if (!firstName || !lastName || !phone || !email || !username || !password || !address || !gender) {
+                    alert("Please fill in all the fields.");
+                    return false; // Prevent form submission
+                }
+
+                // Simple email validation regex
+                
+
+                // Phone number validation (simple pattern)
+                
+
+                // Password check: at least 6 characters
+                if (password.length < 6) {
+                    alert("Password must be at least 6 characters long.");
+                    return false; // Prevent form submission
+                }
+
+                return true; // Allow form submission
+            }
+        </script>
+    </body>
+</html>

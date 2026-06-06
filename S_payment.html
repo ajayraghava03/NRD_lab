@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <title>Payment</title>
+
+        <style>
+            html {
+                background-color: rgb(145, 238, 207);
+            }
+            * {
+                text-align: center;
+            }
+            h3 {
+                color: red;
+            }
+            h1 {
+                padding: 20px;
+                background-color: rgb(236, 161, 210);
+            }
+            h2 {
+                color: rgb(98, 18, 227);
+                font-family: Verdana;
+            }
+            div {
+                display:none;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Payment Options</h1>
+        <hr>
+
+        <h2>Choose a payment option</h2>
+        <form id="paymentForm" onsubmit="return validatePayment()">
+            <!-- Online/UPI Payment Option -->
+            <input type="radio" name="paymentOption" value="upi" id="upiOption">
+            <big><b><u><label>Online/UPI</label></u></b></big>
+            <br><br>
+            <div id="upiFields" >
+                <label>Mobile No. :</label>
+                <input type="tel" id="mobileNo" name="mobileNo">
+                <br>
+                <label>UPI Id. :</label>
+                <input type="text" id="upiId" name="upiId">
+                <br><br>
+            </div>
+
+            <h3>or</h3><br><br>
+
+            <!-- Cash On Delivery Option -->
+            <input type="radio" name="paymentOption" value="cod" id="codOption">
+            <big><b><u><label>Cash On Delivery</label></u></b></big>
+            <br><br>
+            <div id="codFields" >
+                <label>Secondary Contact No. :</label>
+                <input type="text" id="secondaryContact" name="secondaryContact">
+                <br>
+                <label>Availability time :</label>
+                <input type="text" id="availabilityTime" name="availabilityTime">
+                <br><br>
+            </div>
+
+            <h3>or</h3><br><br>
+
+            <!-- Credit/Debit Card Option -->
+            <input type="radio" name="paymentOption" value="card" id="cardOption">
+            <big><b><u><label>Credit/Debit Card</label></u></b></big>
+            <br><br>
+            <div id="cardFields" >
+                <label>Card No. :</label>
+                <input type="text" id="cardNo" name="cardNo">
+                <br><br>
+                <label>Card holder Name :</label>
+                <input type="text" id="cardHolderName" name="cardHolderName">
+                <br><br>
+                <label>Expiry date :</label>
+                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM-YYYY">
+                <br><br>
+                <label>CVV :</label>
+                <input type="text" id="cvv" name="cvv" placeholder="XXX">
+                <br><br>
+                <label>OTP :</label>
+                <input type="text" id="otp" name="otp">
+                <br><br>
+            </div>
+
+            <br>
+            <button type="submit" name="pay" value="Pay">pay</button>
+        </form>
+
+        <script>
+            // Toggle visibility of payment fields based on the selected payment option
+            document.querySelectorAll('input[name="paymentOption"]').forEach((element) => {
+                element.addEventListener('change', function() {
+                    toggleFields(this.value);
+                });
+            });
+
+            function toggleFields(paymentOption) {
+                // Hide all fields
+                document.getElementById("upiFields").style.display = 'none';
+                document.getElementById("codFields").style.display = 'none';
+                document.getElementById("cardFields").style.display = 'none';
+
+                // Show selected payment fields
+                if (paymentOption === 'upi') {
+                    document.getElementById("upiFields").style.display = 'block';
+                } else if (paymentOption === 'cod') {
+                    document.getElementById("codFields").style.display = 'block';
+                } else if (paymentOption === 'card') {
+                    document.getElementById("cardFields").style.display = 'block';
+                }
+            }
+
+            // Form validation function
+            function validatePayment() {
+                var paymentOption = document.querySelector('input[name="paymentOption"]:checked');
+
+                if (!paymentOption) {
+                    alert("Please choose a payment option.");
+                    return false;
+                }
+
+                var option = paymentOption.value;
+
+                if (option === "upi") {
+                    var mobileNo = document.getElementById("mobileNo").value;
+                    var upiId = document.getElementById("upiId").value;
+
+                    if (!mobileNo || !upiId) {
+                        alert("Please fill in both Mobile No. and UPI Id.");
+                        return false;
+                    }
+                }
+
+                if (option === "cod") {
+                    var secondaryContact = document.getElementById("secondaryContact").value;
+                    var availabilityTime = document.getElementById("availabilityTime").value;
+
+                    if (!secondaryContact || !availabilityTime) {
+                        alert("Please fill in both Secondary Contact No. and Availability Time.");
+                        return false;
+                    }
+                }
+
+                if (option === "card") {
+                    var cardNo = document.getElementById("cardNo").value;
+                    var cardHolderName = document.getElementById("cardHolderName").value;
+                    var expiryDate = document.getElementById("expiryDate").value;
+                    var cvv = document.getElementById("cvv").value;
+                    var otp = document.getElementById("otp").value;
+
+                    if (!cardNo || !cardHolderName || !expiryDate || !cvv || !otp) {
+                        alert("Please fill in all the Credit/Debit Card details.");
+                        return false;
+                    }
+                }
+
+                return true; // All validations passed
+            }
+        </script>
+    </body>
+</html>
